@@ -8,6 +8,15 @@
   if (!dialog || !title || !description || !grid) return;
 
   const collections = {
+    "empty-state": {
+      description: "Quatro explorações em 3D para empty states, com objetos e computadores retrô.",
+      images: [
+        { file: "empty-state-01.png", width: 2048, height: 2048, alt: "Arquivo branco em 3D com uma gaveta vazia aberta e uma pequena borboleta." },
+        { file: "empty-state-02.png", width: 2048, height: 2048, alt: "Computador retrô em 3D com olhos verdes no monitor, mouse e uma suculenta ao lado." },
+        { file: "empty-state-03.png", width: 2048, height: 2048, alt: "Mesa de trabalho em 3D com computador retrô, cadeira, café e vaso de flores." },
+        { file: "empty-state-04.png", width: 2048, height: 2048, alt: "Computador retrô em 3D com olhos azuis, mouse e suculenta sobre um fundo lilás." }
+      ]
+    },
     "show-and-tell": {
       description: "Seis personagens em 3D para o Show & Tell.",
       images: [

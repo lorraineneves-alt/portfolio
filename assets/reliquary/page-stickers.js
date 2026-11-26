@@ -6,10 +6,12 @@
   const pageRoots = new Map([
     ["about", document.getElementById("aboutView")],
     ["works", document.getElementById("workView")],
+    ["extras", document.getElementById("extrasView")],
     ["case", document.getElementById("caseView")],
     ["case-newsletter", document.getElementById("newsletterCaseView")],
     ["case-docs", document.getElementById("docsCaseView")],
     ["case-guides", document.getElementById("guidesCaseView")],
+    ["case-wallet", document.getElementById("walletCaseView")],
     ["contact", document.getElementById("contactView")]
   ]);
   const names = {
@@ -48,8 +50,10 @@
   function currentPage() {
     if (document.body.classList.contains("is-about-page")) return "about";
     if (document.body.classList.contains("is-works-page")) return "works";
+    if (document.body.classList.contains("is-extras-page")) return "extras";
     if (document.body.classList.contains("is-contact-page")) return "contact";
     if (document.body.classList.contains("is-guides-case-page")) return "case-guides";
+    if (document.body.classList.contains("is-wallet-case-page")) return "case-wallet";
     if (document.body.classList.contains("is-docs-case-page")) return "case-docs";
     if (document.body.classList.contains("is-newsletter-case-page")) return "case-newsletter";
     if (document.body.classList.contains("is-case-page")) return "case";

@@ -89,9 +89,9 @@
     cancelAnimationFrame(focusFrame);
     focusFrame = requestAnimationFrame(() => {
       const viewIds = {
-        about: "aboutView", works: "workView", contact: "contactView", case: "caseView",
+        about: "aboutView", works: "workView", extras: "extrasView", contact: "contactView", case: "caseView",
         "case-newsletter": "newsletterCaseView", "case-docs": "docsCaseView",
-        "case-guides": "guidesCaseView"
+        "case-guides": "guidesCaseView", "case-wallet": "walletCaseView"
       };
       const target = page === "home" ? openButton : document.getElementById(viewIds[page])?.querySelector("h1");
       if (target) {
@@ -108,4 +108,15 @@
       enterPortfolio();
     }
   });
+})();
+
+// Keep scrolling content from showing through the interior navigation.
+(() => {
+  const updateNavigationBackdrop = () => {
+    document.body.classList.toggle("is-nav-scrolled", window.scrollY > 12);
+  };
+  window.addEventListener("scroll", updateNavigationBackdrop, { passive: true });
+  window.addEventListener("pageshow", updateNavigationBackdrop);
+  window.addEventListener("hashchange", updateNavigationBackdrop);
+  updateNavigationBackdrop();
 })();

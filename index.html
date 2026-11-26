@@ -2162,8 +2162,8 @@
     }
 
     .work-view { display: none; min-height: 100vh; padding: 100px clamp(18px, 5vw, 76px) 76px; }
-    body.is-works-page .canvas, body.is-case-page .canvas { display: none; }
-    body.is-works-page .work-view { display: block; }
+    body:is(.is-works-page, .is-extras-page) .canvas, body.is-case-page .canvas { display: none; }
+    body:is(.is-works-page, .is-extras-page) .work-view { display: block; }
     body.is-case-page .work-view { display: none; }
     .work-page-shell { width: min(1420px, 100%); margin: 0 auto; }
     .work-page-heading { max-width: 780px; margin: 18px auto 34px; text-align: center; }
@@ -2237,7 +2237,7 @@
     }
 
     .case-view { display: none; min-height: 100vh; padding: 88px clamp(16px, 5vw, 70px) 82px; }
-    body.is-case-page:not(.is-newsletter-case-page):not(.is-docs-case-page):not(.is-guides-case-page) #caseView { display: block; }
+    body.is-case-page:not(.is-newsletter-case-page):not(.is-docs-case-page):not(.is-guides-case-page):not(.is-wallet-case-page) #caseView { display: block; }
     body.is-newsletter-case-page #newsletterCaseView { display: block; }
     body.is-docs-case-page #docsCaseView { display: block; }
     body.is-guides-case-page #guidesCaseView { display: block; }
@@ -2454,7 +2454,7 @@
     body.is-case-page .canvas::before { display: none; }
     body.is-case-page .home-view,
     body.is-case-page .about-view { display: none; }
-    body.is-case-page:not(.is-newsletter-case-page):not(.is-docs-case-page):not(.is-guides-case-page) #caseView { display: block; }
+    body.is-case-page:not(.is-newsletter-case-page):not(.is-docs-case-page):not(.is-guides-case-page):not(.is-wallet-case-page) #caseView { display: block; }
     body.is-newsletter-case-page #newsletterCaseView { display: block; }
     body.is-docs-case-page #docsCaseView { display: block; }
     body.is-guides-case-page #guidesCaseView { display: block; }
@@ -3946,7 +3946,7 @@
 
   </style>
   <link rel="stylesheet" href="assets/reliquary/entry.css?v=20261103-hint-12px-1">
-  <link rel="stylesheet" href="assets/reliquary/interior.css?v=20261104-rose-pills-1">
+  <link rel="stylesheet" href="assets/reliquary/interior.css?v=20261105-baton-files-1">
 </head>
 <body class="is-home-page">
   <!-- Default chrome ornaments share assets/reliquary/metallic-four-point-star.svg. -->
@@ -3959,6 +3959,7 @@
       <nav class="top-actions" aria-label="Navegação principal">
         <button class="quiet-button" type="button" data-page="about">Sobre mim</button>
         <button class="quiet-button" type="button" data-page="works">Trabalhos</button>
+        <button class="quiet-button" type="button" data-page="extras">Extras</button>
         <button class="quiet-button" type="button" data-page="contact">Contato</button>
       </nav>
     </header>
@@ -4219,7 +4220,7 @@
               <img class="reliquary-sparkle reliquary-sparkle-three" aria-hidden="true" src="assets/reliquary/metallic-four-point-star.svg" alt="" draggable="false">
             </div>
             <div class="reliquary-caption">
-              <span class="reliquary-caption-title"><span class="reliquary-sr-only">Meu pequeno universo.</span><img class="reliquary-caption-title-art" src="assets/reliquary/small-universe-handwritten.svg" width="1573" height="273" alt="" aria-hidden="true" draggable="false"></span>
+              <span class="reliquary-caption-title handwritten-title"><span class="title-initial">M</span>eu pequeno universo.</span>
               <p id="reliquaryHint"><span class="reliquary-desktop-hint">Clique</span><span class="reliquary-touch-hint">Toque</span> em qualquer parte do relicário para entrar</p>
             </div>
           </div>
@@ -4246,7 +4247,7 @@
             <img class="portfolio-chrome-star belief-star-large" aria-hidden="true" src="assets/reliquary/metallic-four-point-star.svg" alt="" draggable="false">
           </div>
           <header class="beliefs-heading">
-            <h2 id="beliefsTitle"><span class="reliquary-sr-only">No que eu acredito</span><img class="beliefs-title-art" src="assets/reliquary/beliefs-handwritten.svg" width="1581" height="274" alt="" aria-hidden="true" draggable="false"></h2>
+            <h2 id="beliefsTitle" class="handwritten-title"><span class="title-initial">N</span>o que eu acredito</h2>
           </header>
           <div class="beliefs-grid">
             <article class="belief-item">
@@ -4265,7 +4266,7 @@
         </section>
         <section class="about-more" aria-labelledby="aboutMoreTitle">
           <header class="about-more-heading">
-            <h2 class="about-more-title" id="aboutMoreTitle"><span class="reliquary-sr-only">Um pouco mais sobre mim</span><img class="about-more-title-art" src="assets/reliquary/about-more-handwritten.svg" width="1594" height="246" alt="" aria-hidden="true" draggable="false"></h2>
+            <h2 class="about-more-title handwritten-title" id="aboutMoreTitle"><span class="title-initial">U</span>m pouco mais sobre mim</h2>
           </header>
           <div class="about-more-grid">
             <div class="about-more-copy">
@@ -4341,17 +4342,17 @@
     <section class="work-view" id="workView" aria-label="Trabalhos" aria-hidden="true">
       <div class="work-page-shell">
         <header class="work-page-heading">
-          <span class="work-page-kicker">PORTFÓLIO</span>
-          <h1>Trabalhos</h1>
-          <p>Uma seleção dos meus cases em UX e DX, com espaço para explorações visuais.</p>
+          <h1 class="handwritten-title"><span class="title-initial">T</span>rabalhos</h1>
+          <p>Uma seleção dos meus cases em UX e DX, do desafio à construção de cada solução.</p>
         </header>
-        <div class="work-tabs" role="tablist" aria-label="Categorias de trabalhos">
-          <button class="work-tab" id="workTabCases" type="button" role="tab" aria-selected="true" aria-controls="workPanelCases" tabindex="0">Cases</button>
-          <button class="work-tab" id="workTabVisual" type="button" role="tab" aria-selected="false" aria-controls="workPanelVisual" tabindex="-1">Extras</button>
-        </div>
-        <div class="work-panel" id="workPanelCases" role="tabpanel" aria-labelledby="workTabCases" tabindex="0">
+        <div class="work-panel" id="workPanelCases">
           <div class="work-gallery-bar"><span class="work-gallery-year">2026</span><span>UX · DX</span></div>
           <div class="work-gallery">
+          <button class="work-gallery-card" type="button" data-page="case-wallet" aria-label="Abrir case Wallet Connect">
+            <span class="work-art-badge" aria-hidden="true">Em andamento</span>
+            <div class="work-gallery-art work-art-wallet" aria-hidden="true"><div class="guides-gallery-screen"><img src="assets/case-screens/wallet-connect-create-application.png" alt=""></div></div>
+            <div class="work-gallery-copy"><div><small>DEVSITE · CONTEÚDO · UX</small><h2>Wallet Connect</h2><p>Uma jornada específica para escolher a solução, integrar e avançar até a homologação.</p></div><span class="work-card-action" aria-hidden="true">Ver case <span class="work-card-arrow">↗</span></span></div>
+          </button>
           <button class="work-gallery-card" type="button" data-page="case-guides" aria-label="Abrir case Live Demos">
             <span class="work-art-badge" aria-hidden="true">Mais recente</span>
             <div class="work-gallery-art work-art-guides" aria-hidden="true">
@@ -4363,6 +4364,7 @@
                 <h2>Live Demos</h2>
                 <p>Configuração, prévia e código reunidos para diferentes soluções de checkout.</p>
               </div>
+              <span class="work-card-action" aria-hidden="true">Ver case <span class="work-card-arrow">↗</span></span>
             </div>
           </button>
           <button class="work-gallery-card" type="button" data-page="case-docs" aria-label="Abrir case Componentes de documentação">
@@ -4375,6 +4377,7 @@
                 <h2>Componentes de documentação</h2>
                 <p>Uma biblioteca Andes X para componentes de navegação, conteúdo e feedback.</p>
               </div>
+              <span class="work-card-action" aria-hidden="true">Ver case <span class="work-card-arrow">↗</span></span>
             </div>
           </button>
           <button class="work-gallery-card" type="button" data-page="case" aria-label="Abrir case Suas aplicações">
@@ -4399,6 +4402,7 @@
                 <h2>Suas aplicações</h2>
                 <p>Redesenho da lista e da edição de aplicações para integradores.</p>
               </div>
+              <span class="work-card-action" aria-hidden="true">Ver case <span class="work-card-arrow">↗</span></span>
             </div>
           </button>
           <button class="work-gallery-card" type="button" data-page="case-newsletter" aria-label="Abrir case Newsletter DX">
@@ -4417,19 +4421,46 @@
                 <h2>Newsletter DX</h2>
                 <p>Conteúdo técnico, código e IA em uma experiência mensal mais útil.</p>
               </div>
+              <span class="work-card-action" aria-hidden="true">Ver case <span class="work-card-arrow">↗</span></span>
             </div>
           </button>
           </div>
           <p class="work-gallery-note">Cases de produto e conteúdo criados em 2026.</p>
         </div>
-        <div class="work-panel" id="workPanelVisual" role="tabpanel" aria-labelledby="workTabVisual" tabindex="0" hidden>
+        <footer class="work-page-footer"><button class="about-home-button" type="button" data-page="home">← Voltar ao portfólio</button></footer>
+      </div>
+    </section>
+
+    <section class="work-view extras-view" id="extrasView" aria-label="Extras" aria-hidden="true" hidden>
+      <div class="work-page-shell">
+        <header class="work-page-heading">
+          <span class="work-page-kicker">EXPLORAÇÕES VISUAIS</span>
+          <h1 class="handwritten-title" id="extrasGalleryTitle"><span class="title-initial">E</span>xtras</h1>
+          <p>Experimentos visuais, projetos pessoais e criações para o time. Um espaço para explorar estilos, ferramentas e ideias.</p>
+        </header>
+          <a class="extras-baton-feature" href="https://lorraineneves-alt.github.io/baton-files/index.html" target="_blank" rel="noopener noreferrer" aria-label="Explorar Baton Files — abre em nova aba">
+            <div class="extras-baton-art">
+              <img src="assets/extras/baton-files/cover.png" width="1280" height="656" alt="Batonsinho, um gato em 3D com fones e roupa roxa, na capa do Baton Files" decoding="async">
+              <span class="extras-baton-badge" aria-hidden="true">MEU ARQUIVO CRIATIVO</span>
+            </div>
+            <div class="extras-baton-copy">
+              <div>
+                <h2>Baton Files</h2>
+                <p>Ilustrações, personagens e experimentos visuais. Um arquivo vivo das minhas explorações.</p>
+              </div>
+              <span class="extras-baton-action">Explorar o site <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
           <section class="extras-gallery" aria-labelledby="extrasGalleryTitle">
-            <header class="extras-gallery-heading">
-              <h2 id="extrasGalleryTitle">Galeria de explorações</h2>
-              <p>Experimentos visuais, projetos pessoais e criações para o time. Um espaço para explorar estilos, ferramentas e ideias.</p>
-            </header>
+
             <ul class="extras-gallery-grid" role="list" aria-label="Coleções de explorações visuais">
               <!-- Cada coleção receberá uma imagem de capa; as outras imagens ficam na janela da coleção. -->
+              <li class="extras-gallery-slot has-cover" style="--extras-cover-background: #c9b5e5;">
+                <button class="extras-collection-trigger" type="button" data-extras-collection="empty-state" data-collection-title="Explorações de Empty state" aria-haspopup="dialog" aria-controls="extrasCollectionDialog">
+                  <img class="extras-collection-cover" src="assets/extras/empty-state/empty-state-04.png" width="2048" height="2048" alt="" loading="lazy" decoding="async">
+                  <span class="extras-collection-copy"><strong>Explorações de Empty state</strong><span>Ver coleção · 4 imagens</span></span>
+                </button>
+              </li>
               <li class="extras-gallery-slot has-cover">
                 <button class="extras-collection-trigger" type="button" data-extras-collection="show-and-tell" data-collection-title="Show &amp; Tell" aria-haspopup="dialog" aria-controls="extrasCollectionDialog">
                   <img class="extras-collection-cover" src="assets/extras/show-and-tell/cover.png" width="4360" height="2452" alt="" loading="lazy" decoding="async">
@@ -4468,28 +4499,17 @@
               </li>
             </ul>
           </section>
-        </div>
-        <footer class="work-page-footer"><button class="about-home-button" type="button" data-page="home">← Voltar ao portfólio</button></footer>
       </div>
     </section>
 
     <section class="case-view" id="caseView" aria-label="Case Suas aplicações" aria-hidden="true">
       <div class="case-page-shell">
         <header class="case-page-intro" id="case-top">
-          <span class="case-eyebrow">Case · DevSite · Q1 2026</span>
-          <h1>Mais autonomia para gerenciar aplicações</h1>
+
+          <h1 class="handwritten-title"><span class="title-initial">M</span>ais autonomia para gerenciar aplicações</h1>
           <p>Redesenho da lista e da edição de aplicações para tornar a gestão mais clara, consistente e simples para integradores.</p>
-          <div class="case-meta" aria-label="Resumo do projeto">
-            <span>Produto digital</span><span>UX · DX</span><span>Desktop e mobile</span>
-          </div>
         </header>
 
-        <nav class="case-page-nav" aria-label="Navegação do case">
-          <a href="#case-context">Contexto</a>
-          <a href="#case-work">O que eu fiz</a>
-          <a href="#case-solution">Solução</a>
-          <a href="#case-outcome">Resultado</a>
-        </nav>
 
         <section class="case-chapter case-cover-chapter" aria-labelledby="caseCoverTitle">
           <span class="case-chapter-label">A iniciativa</span>
@@ -4669,21 +4689,15 @@
     <section class="case-view newsletter-case-view" id="newsletterCaseView" aria-label="Case Nova Newsletter DX" aria-hidden="true">
       <div class="case-page-shell">
         <header class="case-page-intro" id="newsletter-case-top">
-          <span class="case-eyebrow">Case · DevSite · Newsletter DX · 2026</span>
-          <h1>Mais ação na newsletter para developers.</h1>
+
+          <h1 class="handwritten-title"><span class="title-initial">M</span>ais ação na newsletter para developers.</h1>
           <p>Uma proposta para transformar a newsletter mensal do DevSite em uma experiência mais clara e prática, com novidades, código e recursos que ajudam a avançar uma integração.</p>
-          <div class="case-meta" aria-label="Resumo do projeto">
-            <span>UX · DX</span><span>Estratégia de conteúdo</span><span>Desktop e mobile</span>
-          </div>
           <a class="case-figma-link" href="https://www.figma.com/design/zjr7FhXZfehj9v8Ja0ww9b/-DX--Nova-Newsletter-%E2%80%A2-2026-Q1?node-id=2109-20569" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.8 4.1h7v7m-.3-6.7L7.6 12.3m6.1-1.5v4.1c0 .9-.5 1.4-1.4 1.4H4.7c-.9 0-1.4-.5-1.4-1.4V7.5c0-.9.5-1.4 1.4-1.4h3.8" /><path d="m3.8 8 .1 6.6c0 .7.5 1.2 1.2 1.2h7.1" /></svg>
             Abrir arquivo no Figma
           </a>
         </header>
 
-        <nav class="case-page-nav" aria-label="Navegação do case Nova Newsletter">
-          <a href="#newsletter-case-top">Visão geral</a><a href="#newsletter-context">Contexto</a><a href="#newsletter-challenge">Desafio</a><a href="#newsletter-objectives">Objetivos</a><a href="#newsletter-architecture">Estrutura</a><a href="#newsletter-solution">Telas</a><a href="#newsletter-handoff">Handoff</a><a href="#newsletter-measurement">Medição</a>
-        </nav>
 
         <section class="case-chapter" aria-labelledby="newsletterOverviewTitle">
           <span class="case-chapter-label">A proposta</span>
@@ -4899,21 +4913,11 @@
     <section class="case-view docs-case-view" id="docsCaseView" aria-label="Case Componentes de Documentação" aria-hidden="true">
       <div class="case-page-shell">
         <header class="case-page-intro" id="docs-top">
-          <span class="case-eyebrow">Case · Devsite · Q2 2026</span>
-          <h1>Componentes para uma documentação que orienta</h1>
+
+          <h1 class="handwritten-title"><span class="title-initial">C</span>omponentes para uma documentação que orienta</h1>
           <p>Componentes Andes X para tornar a documentação técnica mais clara, consistente e fácil de percorrer.</p>
-          <div class="case-meta" aria-label="Resumo do projeto">
-            <span>Devsite · DX</span><span>UX · Componentes</span><span>Andes X</span><span>Docs · Guides</span>
-          </div>
         </header>
 
-        <nav class="case-page-nav" aria-label="Navegação do case">
-          <a href="#docs-context">Contexto</a>
-          <a href="#docs-criteria">Critérios</a>
-          <a href="#docs-system">Sistema</a>
-          <a href="#docs-components">Componentes</a>
-          <a href="#docs-handoff">Handoff</a>
-        </nav>
 
         <section class="case-chapter case-cover-chapter" aria-labelledby="docsCoverTitle">
           <span class="case-chapter-label">O ponto de partida</span>
@@ -5030,20 +5034,11 @@
     <section class="case-view guides-case-view" id="guidesCaseView" aria-label="Case Guias de integração para pagamentos" aria-hidden="true">
       <div class="case-page-shell">
         <header class="case-page-intro" id="guides-top">
-          <span class="case-eyebrow">Case · Devsite · 2026</span>
-          <h1>Guias de integração para pagamentos</h1>
+
+          <h1 class="handwritten-title"><span class="title-initial">G</span>uias de integração para pagamentos</h1>
           <p>Uma proposta de documentação que aproxima configuração, prévia e código em diferentes soluções de checkout.</p>
-          <div class="case-meta" aria-label="Resumo do projeto">
-            <span>Developer Experience</span><span>Docs · Guides</span><span>Pagamentos online</span>
-          </div>
         </header>
 
-        <nav class="case-page-nav" aria-label="Navegação do case Guias de integração">
-          <a href="#guides-context">Contexto</a>
-          <a href="#guides-pattern">Estrutura</a>
-          <a href="#guides-screens">Telas</a>
-          <a href="#guides-next">Evolução</a>
-        </nav>
 
         <section class="case-chapter guides-cover" aria-labelledby="guidesCoverTitle">
           <span class="case-chapter-label">A proposta</span>
@@ -5143,16 +5138,56 @@
         </footer>
       </div>
     </section>
+    <section class="case-view wallet-case-view" id="walletCaseView" aria-label="Case Wallet Connect no Devsite" aria-hidden="true">
+      <div class="case-page-shell">
+        <header class="case-page-intro" id="wallet-top">
+          <h1 class="handwritten-title"><span class="title-initial">D</span>o primeiro passo à homologação de Wallet Connect</h1>
+          <p>Uma jornada de integração com conteúdos específicos para orientar a escolha da solução, os testes e a preparação para produção.</p>
+        </header>
+        <section class="case-chapter wallet-overview" aria-labelledby="walletOverviewTitle">
+          <span class="case-chapter-label">O DESAFIO</span>
+          <div class="guides-cover-layout">
+            <div class="guides-cover-copy"><h2 id="walletOverviewTitle">Um novo produto precisava de um caminho próprio.</h2><p>Wallet Connect chegou ao contexto de Orders e passou a ser preparado para ativação no Devsite. O Journey existente atendia a diferentes produtos, mas seus conteúdos genéricos não explicavam as particularidades dessa integração.</p><p>A proposta é conectar a orientação desde a criação da aplicação até a homologação, sem depender de ajuda humana para entender cada próximo passo.</p></div>
+            <figure class="guides-cover-figure wallet-creation-figure"><img src="assets/case-screens/wallet-connect-create-application.png" width="1366" height="878" alt="Tela Criar aplicação, com Wallet Connect entre as soluções e uma descrição sobre conectar a carteira do comprador"><figcaption>A escolha de Wallet Connect começa na criação da aplicação.</figcaption></figure>
+          </div>
+        </section>
+        <section class="case-chapter" id="wallet-context" aria-labelledby="walletContextTitle">
+          <span class="case-chapter-label">CONTEXTO E RECORTE</span>
+          <div class="guides-context-layout"><div class="guides-context-copy"><h2 id="walletContextTitle">Autorizar uma vez. Ter clareza em cada etapa.</h2><p>O comprador autoriza a vinculação da carteira do Mercado Pago. Depois dessa autorização, o seller pode processar cobranças pela Orders API, sem que o comprador precise fazer login a cada compra.</p><p>O recorte atende desenvolvedores e sellers elegíveis à Carteira Assessorada. O trabalho reúne UX, Produto e IT, com foco nos conteúdos da experiência de integração.</p></div><div class="guides-product-list" aria-label="Escopo do projeto"><span>Criação da aplicação</span><span>Journey de integração</span><span>Formulário de homologação</span><span>Estados de bloqueio e traduções</span></div></div>
+        </section>
+        <section class="case-chapter" id="wallet-decisions" aria-labelledby="walletDecisionsTitle">
+          <span class="case-chapter-label">DECISÕES DE EXPERIÊNCIA</span>
+          <header class="guides-section-heading"><h2 id="walletDecisionsTitle">Clareza antes de cada ação.</h2><p>O conteúdo precisa ajudar a reconhecer o produto, entender a sequência de configuração e saber o que validar antes de avançar.</p></header>
+          <div class="guides-pattern-grid">
+            <article class="guides-pattern-step"><span>01 / RECONHECER</span><h3>Escolher a solução certa</h3><p>Incluir Wallet Connect na criação da aplicação, com uma descrição que facilite identificar seu uso. O escopo também prevê ocultar o campo Tipo de API, conforme o alinhamento do projeto.</p></article>
+            <article class="guides-pattern-step"><span>02 / CONFIGURAR</span><h3>Explicar o caminho específico</h3><p>Adaptar o Journey à documentação de Wallet Connect: configurar notificações, vincular a carteira, processar pagamentos, testar e preparar a entrada em produção.</p></article>
+            <article class="guides-pattern-step"><span>03 / VALIDAR</span><h3>Manter a homologação obrigatória</h3><p>Representar os cenários de cobrança e as informações de pós-venda do produto. Na etapa final do formulário, incluir a pergunta sobre o início da cobrança.</p></article>
+          </div>
+        </section>
+        <section class="case-chapter" id="wallet-journey" aria-labelledby="walletJourneyTitle">
+          <span class="case-chapter-label">JOURNEY DE INTEGRAÇÃO</span>
+          <div class="wallet-journey-layout"><div class="guides-context-copy"><h2 id="walletJourneyTitle">Uma sequência que acompanha a integração.</h2><p>O Journey reúne as etapas específicas de Wallet Connect no ambiente de teste, com acesso à documentação correspondente. A configuração de notificações abre a sequência, seguida da vinculação e do processamento de pagamentos.</p><p>Os testes e a homologação fazem parte do percurso antes de entrar em produção. O handoff também contempla estados de bloqueio, para orientar o avanço conforme as etapas são concluídas.</p><a class="case-figma-link" href="https://www.figma.com/design/8MrkQsBtAsMNdGWxczEmfN/-DX--Wallet-Connect-%E2%80%A2-2026-Q4--Copy-?node-id=21025-12052" target="_blank" rel="noopener noreferrer">Ver telas e fluxos no Figma <span aria-hidden="true">↗</span></a></div><figure class="wallet-journey-figure"><img src="assets/case-screens/wallet-connect-journey.png" width="374" height="477" loading="lazy" alt="Recorte central do Journey de Wallet Connect: configurar notificações, configurar vinculação, processar pagamentos, testar integração e entrar em produção"><figcaption>Recorte da área de orientação do Journey no ambiente de teste.</figcaption></figure></div>
+        </section>
+        <section class="case-chapter" id="wallet-measurement" aria-labelledby="walletMeasurementTitle">
+          <span class="case-chapter-label">COMO ACOMPANHAR</span>
+          <header class="guides-section-heading"><h2 id="walletMeasurementTitle">Da escolha do produto à conclusão da homologação.</h2><p>O brief define três pontos para acompanhar a experiência. Eles são indicadores planejados; o material consultado ainda não apresenta resultados medidos.</p></header>
+          <div class="guides-pattern-grid"><article class="guides-pattern-step"><span>CRIAÇÃO</span><h3>Seleção de Wallet Connect</h3><p>Acompanhar a escolha da solução durante a criação da aplicação.</p></article><article class="guides-pattern-step"><span>INTEGRAÇÃO</span><h3>Avanço no Journey</h3><p>Observar o avanço e a conclusão das etapas de integração.</p></article><article class="guides-pattern-step"><span>HOMOLOGAÇÃO</span><h3>Início e conclusão</h3><p>Acompanhar a passagem pela etapa obrigatória de validação.</p></article></div>
+        </section>
+        <section class="case-chapter" aria-labelledby="walletStatusTitle"><div class="guides-next-layout"><div><span class="case-chapter-label">PROJETO EM ANDAMENTO</span><h2 id="walletStatusTitle">Uma orientação consistente, do início ao pós-venda.</h2><p>A proposta reúne criação da aplicação, Journey, homologação, estados de bloqueio e traduções. O escopo prevê validação dos conteúdos e alinhamento com Produto, incluindo as orientações de pós-venda.</p></div></div></section>
+        <footer class="case-page-footer"><button class="about-home-button" type="button" data-page="works">← Voltar aos trabalhos</button></footer>
+      </div>
+    </section>
+
     <section class="contact-view" id="contactView" aria-labelledby="contactTitle" aria-hidden="true">
       <img class="portfolio-chrome-star contact-star" src="assets/reliquary/metallic-four-point-star.svg" alt="" aria-hidden="true" draggable="false">
-      <p class="contact-kicker">Contato</p>
-      <h1 id="contactTitle">Vamos conversar<span>?</span></h1>
-      <p>Uma ideia, um projeto ou uma boa troca.<br>Você pode me encontrar no Slack.</p>
-      <a class="contact-action" href="https://meli.enterprise.slack.com/team/U056LB61129" target="_blank" rel="noopener noreferrer">Abrir meu Slack <span aria-hidden="true">↗</span></a>
+      <div class="contact-copy">
+        <h1 id="contactTitle" class="handwritten-title"><span class="title-initial">V</span>amos conversar?</h1>
+        <p class="contact-intro">Uma ideia, um projeto ou uma boa troca.</p>
+        <p class="contact-description">Você pode me encontrar no Slack para continuar a conversa.</p>
+        <a class="contact-action" href="https://meli.enterprise.slack.com/team/U056LB61129" target="_blank" rel="noopener noreferrer">Conversar no Slack <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="contact-link-note">Slack do Mercado Livre · abre em nova aba</p>
+      </div>
     </section>
-    <footer class="interior-footer">
-      <span>Lorraine · UX &amp; DX designer</span>
-    </footer>
   </main>
 
   <aside class="spotify-panel" id="spotifyPanel" aria-label="Playlist do Spotify" hidden>
@@ -5358,27 +5393,72 @@
     const homeView = document.getElementById("homeView");
     const aboutView = document.getElementById("aboutView");
     const workView = document.getElementById("workView");
+    const extrasView = document.getElementById("extrasView");
     const contactView = document.getElementById("contactView");
     const caseView = document.getElementById("caseView");
     const newsletterCaseView = document.getElementById("newsletterCaseView");
     const docsCaseView = document.getElementById("docsCaseView");
     const guidesCaseView = document.getElementById("guidesCaseView");
+    const walletCaseView = document.getElementById("walletCaseView");
     const casePageViews = new Map([
       ["case", caseView],
       ["case-newsletter", newsletterCaseView],
       ["case-docs", docsCaseView],
-      ["case-guides", guidesCaseView]
+      ["case-guides", guidesCaseView],
+      ["case-wallet", walletCaseView]
     ]);
     canvas.insertBefore(caseView, canvas.querySelector(".canvas-footer"));
     canvas.insertBefore(newsletterCaseView, canvas.querySelector(".canvas-footer"));
     canvas.insertBefore(docsCaseView, canvas.querySelector(".canvas-footer"));
     canvas.insertBefore(guidesCaseView, canvas.querySelector(".canvas-footer"));
+    canvas.insertBefore(walletCaseView, canvas.querySelector(".canvas-footer"));
     const homeNavLink = document.querySelector('.top-actions [data-page="home"]');
     const aboutNavLink = document.querySelector('.top-actions [data-page="about"]');
     const workNavLink = document.querySelector('.top-actions [data-page="works"]');
+    const extrasNavLink = document.querySelector('.top-actions [data-page="extras"]');
     const contactNavLink = document.querySelector('.top-actions [data-page="contact"]');
     let activePortfolioPage = "home";
     let caseEntryTimer;
+
+    let workEntryAnimations = [];
+    let workEntryTimer;
+    function stopWorkEntrance() {
+      window.clearTimeout(workEntryTimer);
+      workEntryAnimations.forEach(animation => animation.cancel());
+      workEntryAnimations = [];
+      workView.querySelectorAll(".work-gallery-card").forEach(card => {
+        card.style.removeProperty("z-index");
+        card.style.removeProperty("will-change");
+      });
+      workView.classList.remove("is-entering");
+    }
+    function startWorkEntrance() {
+      stopWorkEntrance();
+      if (reducedMotionQuery.matches || typeof Element.prototype.animate !== "function") return;
+      const gallery = workView.querySelector(".work-gallery");
+      const cards = Array.from(gallery.querySelectorAll(".work-gallery-card"));
+      const bounds = gallery.getBoundingClientRect();
+      const positions = cards.map(card => card.getBoundingClientRect());
+      if (!positions.length || !bounds.width) return;
+      workView.classList.add("is-entering");
+      cards.forEach((card, index) => {
+        const cardBounds = positions[index];
+        const stackX = bounds.left + (bounds.width - cardBounds.width) / 2;
+        const x = stackX - cardBounds.left + index * 5;
+        const y = positions[0].top - cardBounds.top + index * 7;
+        const stack = `translate(${x}px, ${y}px) rotate(${(index - 1.5) * 3}deg) scale(.94)`;
+        card.style.zIndex = String(cards.length - index);
+        card.style.willChange = "transform";
+        workEntryAnimations.push(card.animate([
+          { transform: stack, offset: 0 },
+          { transform: stack, offset: .18 },
+          { transform: "translate(0, 0) rotate(0deg) scale(1)", offset: 1 }
+        ], { duration: 850, delay: index * 55, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "both" }));
+      });
+      workEntryTimer = window.setTimeout(stopWorkEntrance, 1080);
+    }
+    reducedMotionQuery.addEventListener("change", event => { if (event.matches) stopWorkEntrance(); });
+    window.addEventListener("resize", stopWorkEntrance, { passive: true });
 
     function startCaseEntrance(page) {
       const view = casePageViews.get(page);
@@ -5391,14 +5471,17 @@
     }
 
     function renderPortfolioPage(page) {
+      stopWorkEntrance();
       activePortfolioPage = page;
       const isAbout = page === "about";
       const isWorks = page === "works";
+      const isExtras = page === "extras";
       const isContact = page === "contact";
       const isNewsletterCase = page === "case-newsletter";
       const isDocsCase = page === "case-docs";
       const isGuidesCase = page === "case-guides";
-      const isCase = page === "case" || isNewsletterCase || isDocsCase || isGuidesCase;
+      const isWalletCase = page === "case-wallet";
+      const isCase = page === "case" || isNewsletterCase || isDocsCase || isGuidesCase || isWalletCase;
       const isHome = page === "home";
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isHome ? "#100d15" : "#111015");
       document.body.classList.toggle("is-home-page", isHome);
@@ -5406,10 +5489,12 @@
       document.body.classList.toggle("is-about-page", isAbout);
       document.body.classList.toggle("is-contact-page", isContact);
       document.body.classList.toggle("is-works-page", isWorks);
+      document.body.classList.toggle("is-extras-page", isExtras);
       document.body.classList.toggle("is-case-page", isCase);
       document.body.classList.toggle("is-newsletter-case-page", isNewsletterCase);
       document.body.classList.toggle("is-docs-case-page", isDocsCase);
       document.body.classList.toggle("is-guides-case-page", isGuidesCase);
+      document.body.classList.toggle("is-wallet-case-page", isWalletCase);
       if (!isWorks) workView.classList.remove("is-entering");
       window.clearTimeout(caseEntryTimer);
       casePageViews.forEach(view => view.classList.remove("is-entering"));
@@ -5417,16 +5502,23 @@
       homeView.setAttribute("aria-hidden", String(!isHome));
       aboutView.setAttribute("aria-hidden", String(!isAbout));
       workView.setAttribute("aria-hidden", String(!isWorks));
+      workView.hidden = !isWorks;
+      extrasView.hidden = !isExtras;
+      extrasView.setAttribute("aria-hidden", String(!isExtras));
       contactView.setAttribute("aria-hidden", String(!isContact));
       caseView.setAttribute("aria-hidden", String(page !== "case"));
       newsletterCaseView.setAttribute("aria-hidden", String(!isNewsletterCase));
       docsCaseView.setAttribute("aria-hidden", String(!isDocsCase));
       guidesCaseView.setAttribute("aria-hidden", String(!isGuidesCase));
+      walletCaseView.setAttribute("aria-hidden", String(!isWalletCase));
       canvas.setAttribute("aria-label", isAbout ? "Página Sobre mim" : "Entrada do portfólio de Lorraine");
       homeNavLink?.classList.toggle("current", isHome);
       aboutNavLink?.classList.toggle("current", isAbout);
       workNavLink?.classList.toggle("current", isWorks || isCase);
       contactNavLink?.classList.toggle("current", isContact);
+      extrasNavLink?.classList.toggle("current", isExtras);
+      if (isExtras) extrasNavLink?.setAttribute("aria-current", "page");
+      else extrasNavLink?.removeAttribute("aria-current");
       if (isContact) contactNavLink?.setAttribute("aria-current", "page");
       else contactNavLink?.removeAttribute("aria-current");
       if (isAbout) aboutNavLink?.setAttribute("aria-current", "page");
@@ -5441,7 +5533,7 @@
     function navigatePortfolioPage(page, { updateHistory = true, animate = true } = {}) {
       if (page === activePortfolioPage) return;
       const isCaseDestination = casePageViews.has(page);
-      const nextHash = page === "about" ? "#about" : page === "works" ? "#works" : page === "contact" ? "#contact" : page === "case" ? "#case-study" : page === "case-newsletter" ? "#case-newsletter" : page === "case-docs" ? "#case-docs" : page === "case-guides" ? "#case-guides" : "#canvas";
+      const nextHash = page === "about" ? "#about" : page === "works" ? "#works" : page === "extras" ? "#extras" : page === "contact" ? "#contact" : page === "case" ? "#case-study" : page === "case-newsletter" ? "#case-newsletter" : page === "case-docs" ? "#case-docs" : page === "case-guides" ? "#case-guides" : page === "case-wallet" ? "#case-wallet" : "#canvas";
       if (updateHistory && window.location.hash !== nextHash) {
         window.history.pushState({ portfolioPage: page }, "", nextHash);
       }
@@ -5449,12 +5541,7 @@
 
       if (page === "works" && animate && !reducedMotionQuery.matches) {
         renderPortfolioPage(page);
-        window.requestAnimationFrame(() => {
-          workView.classList.remove("is-entering");
-          void workView.offsetWidth;
-          workView.classList.add("is-entering");
-          window.setTimeout(() => workView.classList.remove("is-entering"), 1100);
-        });
+        startWorkEntrance();
         return;
       }
 
@@ -5477,31 +5564,6 @@
       if (isCaseDestination && animate) startCaseEntrance(page);
     }
 
-    const workTabs = Array.from(workView.querySelectorAll('.work-tabs [role="tab"]'));
-    function selectWorkTab(selectedTab, moveFocus = false) {
-      workTabs.forEach(tab => {
-        const isSelected = tab === selectedTab;
-        tab.setAttribute("aria-selected", String(isSelected));
-        tab.tabIndex = isSelected ? 0 : -1;
-        const panel = document.getElementById(tab.getAttribute("aria-controls"));
-        if (panel) panel.hidden = !isSelected;
-      });
-      if (moveFocus) selectedTab.focus();
-    }
-    workTabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => selectWorkTab(tab));
-      tab.addEventListener("keydown", event => {
-        let nextIndex;
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % workTabs.length;
-        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + workTabs.length) % workTabs.length;
-        else if (event.key === "Home") nextIndex = 0;
-        else if (event.key === "End") nextIndex = workTabs.length - 1;
-        else return;
-        event.preventDefault();
-        selectWorkTab(workTabs[nextIndex], true);
-      });
-    });
-
     document.querySelectorAll("[data-page]").forEach(button => {
       button.addEventListener("click", event => {
         event.preventDefault();
@@ -5510,12 +5572,13 @@
     });
     window.addEventListener("popstate", () => {
       const hash = window.location.hash;
-      const page = hash === "#about" ? "about" : hash === "#works" ? "works" : hash === "#contact" ? "contact" : hash === "#case-newsletter" || hash.startsWith("#newsletter-") ? "case-newsletter" : hash === "#case-docs" || hash.startsWith("#docs-") ? "case-docs" : hash === "#case-guides" || hash.startsWith("#guides-") ? "case-guides" : hash.startsWith("#case-") ? "case" : "home";
+      const page = hash === "#about" ? "about" : hash === "#works" ? "works" : hash === "#extras" ? "extras" : hash === "#contact" ? "contact" : hash === "#case-newsletter" || hash.startsWith("#newsletter-") ? "case-newsletter" : hash === "#case-docs" || hash.startsWith("#docs-") ? "case-docs" : hash === "#case-guides" || hash.startsWith("#guides-") ? "case-guides" : hash === "#case-wallet" || hash.startsWith("#wallet-") ? "case-wallet" : hash.startsWith("#case-") ? "case" : "home";
       navigatePortfolioPage(page, { updateHistory: false });
     });
     const initialHash = window.location.hash;
-    const initialPage = initialHash === "#about" ? "about" : initialHash === "#works" ? "works" : initialHash === "#contact" ? "contact" : initialHash === "#case-newsletter" || initialHash.startsWith("#newsletter-") ? "case-newsletter" : initialHash === "#case-docs" || initialHash.startsWith("#docs-") ? "case-docs" : initialHash === "#case-guides" || initialHash.startsWith("#guides-") ? "case-guides" : initialHash.startsWith("#case-") ? "case" : "home";
+    const initialPage = initialHash === "#about" ? "about" : initialHash === "#works" ? "works" : initialHash === "#extras" ? "extras" : initialHash === "#contact" ? "contact" : initialHash === "#case-newsletter" || initialHash.startsWith("#newsletter-") ? "case-newsletter" : initialHash === "#case-docs" || initialHash.startsWith("#docs-") ? "case-docs" : initialHash === "#case-guides" || initialHash.startsWith("#guides-") ? "case-guides" : initialHash === "#case-wallet" || initialHash.startsWith("#wallet-") ? "case-wallet" : initialHash.startsWith("#case-") ? "case" : "home";
     if (initialPage !== "home") navigatePortfolioPage(initialPage, { updateHistory: false, animate: false });
+    if (initialPage === "works") startWorkEntrance();
 
     if ("IntersectionObserver" in window && !reducedMotionQuery.matches) {
       const revealTargets = [];
@@ -7000,8 +7063,8 @@
     });
 
   </script>
-  <script src="assets/reliquary/entry.js?v=20261029-guides-1"></script>
-  <script src="assets/reliquary/page-stickers.js?v=20261029-guides-1"></script>
-  <script src="assets/reliquary/extras-gallery.js?v=20261030-simpsons-gallery-1"></script>
+  <script src="assets/reliquary/entry.js?v=20261104-wallet-case-1"></script>
+  <script src="assets/reliquary/page-stickers.js?v=20261104-wallet-case-1"></script>
+  <script src="assets/reliquary/extras-gallery.js?v=20261105-empty-state-1"></script>
 </body>
 </html>
